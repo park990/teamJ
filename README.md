@@ -19,17 +19,17 @@
 
 | 탭 | 화면에서 하는 일 |
 | --- | --- |
-| [home · 모임][gathering_main] | 최근에 올라온 모임을 카드로 둘러봅니다. 모임을 열 때는 활동 지역과 종류, 정원을 정합니다. |
-| [wChat · 랜덤 채팅][random_chat_main] | 모임에 가입하지 않아도 매칭된 상대와 둘만의 채팅방에서 대화합니다. |
-| [Bom · 자유게시판][bom_main] | 로그인 전에도 글을 읽을 수 있습니다. 로그인하면 글에 사진을 10장까지 첨부하거나 다른 사람의 글에 좋아요를 남길 수 있습니다. |
+| [home][gathering_main] | 최근에 올라온 모임을 카드로 둘러봅니다. 모임을 열 때는 활동 지역과 종류, 정원을 정합니다. |
+| [wChat][random_chat_main] | 모임에 가입하지 않아도 1:1 랜덤 채팅으로 처음 만난 사람과 대화할 수 있습니다. |
+| [Bom][bom_main] | 비회원도 읽을 수 있는 자유게시판입니다. 글에 사진을 10장까지 올리고 다른 글에 좋아요를 남깁니다. |
 
 ## 시스템 구성
 
 ```mermaid
 flowchart LR
-    App("Flutter · Riverpod")
+    App("Flutter 앱")
     subgraph Server["Spring Boot"]
-        Rest["로그인 · 모임 · 피드"]
+        Rest["인증·모임·피드"]
         Chat["매칭 · 채팅"]
     end
     App -->|REST| Rest
@@ -47,7 +47,7 @@ flowchart LR
     class S3,DB,Cache storage
 ```
 
-앱과 서버 코드는 [`dev` 브랜치][dev]에 있습니다. Flutter 앱은 [HTTP 요청][api_client]과 [채팅 연결][websocket_client]을 분리했습니다. 카카오 로그인이 끝나면 보밍 서버가 발급한 액세스 토큰을 HTTP 요청 헤더와 STOMP `CONNECT` 헤더에 넣습니다.
+앱과 서버 코드는 [`dev` 브랜치][dev]에 있습니다. 앱은 Riverpod으로 화면 상태를 관리하고, [HTTP 요청][api_client]과 [채팅 연결][websocket_client]을 분리했습니다. 카카오 로그인이 끝나면 보밍 서버가 발급한 액세스 토큰을 HTTP 요청 헤더와 STOMP `CONNECT` 헤더에 넣습니다.
 
 [서버 인터셉터][JwtChannelInterceptor]는 연결 시 JWT를 검증하고 사용자 정보를 WebSocket 세션에 보관합니다. 이후 앱은 메시지를 보낼 때 본문만 넘기고, 서버가 세션에서 작성자를 찾아 닉네임과 전송 시각을 붙입니다.
 
