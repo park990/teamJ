@@ -91,7 +91,7 @@ class ApiClient {
         headers: _baseHeaders,
         body: jsonEncode({'refreshToken': refreshToken}),
       );
-    print('서버 응답: ${response.body}');
+      // 재발급 응답 본문에는 새 토큰이 들어 있어 로그에 출력하지 않는다.
       if (response.statusCode == 200) {
         // 3. 재발급 성공 -> 새 토큰 저장
         final jsonResponse = jsonDecode(
